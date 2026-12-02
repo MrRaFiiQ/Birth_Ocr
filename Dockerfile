@@ -13,4 +13,4 @@ COPY app.py .
 ENV PORT=7860
 EXPOSE 7860
 
-CMD ["sh", "-c", "gunicorn -w 2 -t 30 -b 0.0.0.0:${PORT:-7860} app:app"]
+CMD ["sh", "-c", "gunicorn -w 1 --threads 4 -t 30 -b 0.0.0.0:${PORT:-7860} app:app"]
